@@ -11,6 +11,7 @@ import WithdrawalFollowUp from './components/WithdrawalFollowUp'
 import { Toast, LoadingSkeleton } from './components/UI'
 import { useEffect, useState, lazy, Suspense } from 'react'
 import BackupService from './services/BackupService'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 
 // Lazy load all pages to reduce initial bundle size
 const Dashboard = lazy(() => import('./pages/Dashboard'))
@@ -232,6 +233,7 @@ export default function App() {
         <AutoTranslate storageKey="xflow_company_data" />
         <WithdrawalFollowUp />
         <AuthWrapper />
+        <SpeedInsights />
       </AppProvider>
     </TenantProvider>
   )
