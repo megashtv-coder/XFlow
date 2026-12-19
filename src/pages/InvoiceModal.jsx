@@ -13,6 +13,7 @@ import CountrySelect from '../components/CountrySelect'
 import { round2 } from '../utils/money'
 import { reserveInvoiceId } from '../utils/invoiceNumber'
 import { ContactImportButton } from '../features/contacts'
+import { MOD_LABEL } from '../utils/shortcuts'
 
 /* ─────────────────────────────────────────────────────────────
    Responsive hook for mobile detection
@@ -927,14 +928,14 @@ export default function InvoiceModal({ initialData, isFormPage, onClose }) {
         {formContent}
         <div className="inv-actions flex gap-2 pt-4 border-t border-gray-200 dark:border-transparent">
           <button className="btn btn-outline flex-1" onClick={handleCancel} disabled={isSaving}>Anulo</button>
-          <button className={`btn btn-primary flex-1 ${isSaving ? 'opacity-75 cursor-not-allowed' : ''}`} onClick={save} disabled={isSaving} title="Ctrl+Enter">
+          <button className={`btn btn-primary flex-1 ${isSaving ? 'opacity-75 cursor-not-allowed' : ''}`} onClick={save} disabled={isSaving} title={`${MOD_LABEL}Enter`}>
             {isSaving ? (
               <>
                 <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin inline-block mr-2" />
                 {isEdit ? 'Duke ruajtur...' : 'Duke krijuar...'}
               </>
             ) : (
-              <>{isEdit ? 'Ruaj ndryshimet' : 'Krijo Faturën'}<kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">Ctrl+Enter</kbd></>
+              <>{isEdit ? 'Ruaj ndryshimet' : 'Krijo Faturën'}<kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">{MOD_LABEL}Enter</kbd></>
             )}
           </button>
         </div>
@@ -954,14 +955,14 @@ export default function InvoiceModal({ initialData, isFormPage, onClose }) {
       onClose={closeModal}
       footer={<>
         <button className="btn btn-outline" onClick={closeModal} disabled={isSaving}>Anulo</button>
-        <button className={`btn btn-primary ${isSaving ? 'opacity-75 cursor-not-allowed' : ''}`} onClick={save} disabled={isSaving} title="Ctrl+Enter">
+        <button className={`btn btn-primary ${isSaving ? 'opacity-75 cursor-not-allowed' : ''}`} onClick={save} disabled={isSaving} title={`${MOD_LABEL}Enter`}>
           {isSaving ? (
             <>
               <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin inline-block mr-2" />
               {isEdit ? 'Duke ruajtur...' : 'Duke krijuar...'}
             </>
           ) : (
-            <>{isEdit ? 'Ruaj ndryshimet' : 'Krijo Faturën'}<kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">Ctrl+Enter</kbd></>
+            <>{isEdit ? 'Ruaj ndryshimet' : 'Krijo Faturën'}<kbd className="ml-2 hidden lg:inline-block px-1.5 py-0.5 rounded bg-white/20 text-[11px] font-semibold leading-none align-middle">{MOD_LABEL}Enter</kbd></>
           )}
         </button>
       </>}
